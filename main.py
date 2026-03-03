@@ -75,7 +75,7 @@ def health():
 
 @app.get("/env", response_model=EnvResponse)
 def get_env():
-    return {"env": os.getenv("APP_ENV", "not set")}
+    return {"env": os.getenv("APP_ENV", "Production")}
 
 # ----------------------
 # Simple Token Auth
@@ -90,3 +90,4 @@ def verify_token(token: str):
 @app.get("/secure")
 def secure_endpoint(token: str = Depends(verify_token)):
     return {"message": "Authorized access"}
+
