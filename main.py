@@ -12,5 +12,5 @@ def health():
     return {"status": "healthy"}
 
 @app.get("/env")
-def env():
-    return {"env_variable": os.getenv("MY_ENV", "Not Set")}
+def get_env():
+    return {"env": os.getenv("APP_ENV", "not set")}
